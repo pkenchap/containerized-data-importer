@@ -30,6 +30,10 @@ if [ "${CDI_CONTAINER_BUILDCMD}" = "buildah" ]; then
         BUILDAH_PLATFORM_FLAG="${BUILDAH_PLATFORM_FLAG},linux/s390x"
     fi
 
+    if rpm -qa | grep -q qemu-user-static-ppc64le; then
+        BUILDAH_PLATFORM_FLAG="${BUILDAH_PLATFORM_FLAG},linux/ppc64le"
+    fi
+
     echo "Building with $BUILDAH_PLATFORM_FLAG"
 fi
 

@@ -72,6 +72,16 @@ RUN if test "$(sh /output-bazel-arch.sh)" = x86_64; then \
       dnf clean -y all; \
     fi
 
+RUN if test "$(sh /output-bazel-arch.sh)" = x86_64; then \
+      dnf install -y --setopt=install_weak_deps=False  --installroot /usr/powerpc64le-linux-gnu/sys-root --forcearch ppc64le --releasever 9 \
+          glibc-devel \
+          glibc-static && \
+      dnf install -y --setopt=install_weak_deps=False \
+          gcc-powerpc64le-linux-gnu \
+          binutils-powerpc64le-linux-gnu && \
+      dnf clean -y all; \
+    fi
+
 # Until we use a version including the fix for this Bazel issue:
 
 # https://github.com/bazelbuild/bazel/issues/11554
