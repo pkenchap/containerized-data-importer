@@ -249,6 +249,7 @@ oci_image(
     architecture = select({
         "@io_bazel_rules_go//go/platform:linux_s390x": "s390x",
         "@io_bazel_rules_go//go/platform:linux_arm64": "arm64",
+        "@io_bazel_rules_go//go/platform:linux_ppc64le": "ppc64le",
         "//conditions:default": "amd64",
     }),
     tars = select({
@@ -257,6 +258,9 @@ oci_image(
         ],
         "@io_bazel_rules_go//go/platform:linux_arm64": [
             "//rpm:testimage_aarch64",
+        ],
+        "@io_bazel_rules_go//go/platform:linux_ppc64le": [
+            "//rpm:testimage_ppc64le",
         ],
         "//conditions:default": [
             "//rpm:testimage_x86_64",
@@ -271,6 +275,7 @@ oci_image(
     architecture = select({
         "@io_bazel_rules_go//go/platform:linux_s390x": "s390x",
         "@io_bazel_rules_go//go/platform:linux_arm64": "arm64",
+        "@io_bazel_rules_go//go/platform:linux_ppc64le": "ppc64le",
         "//conditions:default": "amd64",
     }),
     tars = select({
@@ -279,6 +284,9 @@ oci_image(
         ],
         "@io_bazel_rules_go//go/platform:linux_arm64": [
             "//rpm:centos_base_aarch64",
+        ],
+        "@io_bazel_rules_go//go/platform:linux_ppc64le": [
+            "//rpm:centos_base_ppc64le",
         ],
         "//conditions:default": [
             "//rpm:centos_base_x86_64",

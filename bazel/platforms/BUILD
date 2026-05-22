@@ -5,3 +5,11 @@ platform(
         "@platforms//os:linux",
     ],
 )
+
+platform(
+    name = "ppc64le-none-linux-gnu",
+    constraint_values = [
+        "@platforms//cpu:ppc",
+        "@platforms//os:linux",
+    ],
+)
